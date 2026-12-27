@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test 4: Programmieren, testen, übergeben – Projekt K-27</title>
+<script src="https://bs1-et.github.io/BS1-Schaltseite/frei.js" data-standard="gesperrt"></script><link rel="stylesheet" href="../assets/material.css"><link rel="stylesheet" href="../assets/test.css"></head>
+<body>
+<div class="topbar"><a href="../index.html">← Werkstattmappe</a><span>Projekt K-27 · SuR LG 2 · Test 4</span><button onclick="window.print()">Drucken / PDF</button></div>
+<main class="blatt">
+<div class="kopf"><strong>TECHNIKERSCHULE BAYREUTH · SUR</strong><span>Test 4</span></div>
+<h1>Test 4: Programmieren, testen, übergeben</h1>
+<p class="intro">Bearbeiten Sie den Test erst nach dem Arbeitsblatt. Beantworten Sie alle Fragen und klicken Sie auf „Prüfen“. Ab 80 % (7 von 8 Fragen) ist er bestanden. Sie können ihn beliebig oft wiederholen.</p>
+<p class="intro"><small>Bitte keine persönlichen Daten außer Ihrem Vornamen eingeben. Alles bleibt nur in Ihrem Browser.</small></p>
+<div class="namezeile"><label>Ihr Vorname (für den Ergebnisnachweis): <input id="name" autocomplete="given-name"></label></div>
+<div id="test"></div>
+<div id="ergebnis" hidden></div>
+<footer class="fuss"><span>SuR · LG 2 · Projekt K-27 · Test 4 · zu LS 3, Auftrag 4</span><span>256_SuR_Test4_27</span></footer>
+</main>
+<script>window.TEST={"id": "256_SuR_Test4_27", "ls": 4, "kurz": "Test 4", "weg": false, "fragen": [{"t": "sc", "k": "IA2", "q": "Wann wird ein Schritt einer Schrittkette gesetzt?", "o": ["wenn der Schritt davor aktiv und die Übergangsbedingung erfüllt ist", "wenn der nächste Schritt aktiv ist", "sobald die Übergangsbedingung allein erfüllt ist", "wenn alle Ausgänge ausgeschaltet sind"], "a": 0, "e": "Beides muss gelten, also UND."}, {"t": "sc", "k": "IA3", "q": "Ein Ausgang soll in Schritt 2, 3 und 4 an sein. Wie programmieren Sie ihn?", "o": ["Q = M2 ODER M3 ODER M4", "Q = M2 UND M3 UND M4", "Q wird mit M2 gesetzt und nie zurückgesetzt", "Q = NICHT M1"], "a": 0, "e": "Es ist immer nur ein Schritt aktiv, deshalb ODER."}, {"t": "num", "k": "IA3", "q": "Ein Messumformer bildet 0 bis 500 V auf 0 bis 10 V ab. Wie groß ist die Spannung am Eingang bei 350 V?", "u": "V · ganze Zahl", "a": 7, "tol": 0.05, "e": "10 V · 350 V / 500 V = 7 V"}, {"t": "num", "k": "IA3", "q": "Derselbe Umformer (0 bis 500 V auf 0 bis 1000 im Programm). Welche Zahl steht für 400 V?", "u": "ganze Zahl", "a": 800, "tol": 2, "e": "1000 · 400 V / 500 V = 800"}, {"t": "sc", "k": "IA3", "q": "Der Schwellwertschalter liefert „Wert ab 150“. Wie erhalten Sie „Wert unter 150“?", "o": ["mit NICHT", "mit UND", "mit einer Einschaltverzögerung", "mit einem zweiten Analogeingang"], "a": 0, "e": "Umkehren genügt."}, {"t": "sc", "k": "IB3", "q": "Schritt 3 wird gesetzt, setzt aber Schritt 2 nicht zurück. Was beobachten Sie?", "o": ["Schritt 2 und 3 sind gleichzeitig aktiv.", "Schritt 3 wird sofort wieder gelöscht.", "Kein Schritt ist mehr aktiv.", "Die Steuerung springt auf Schritt 1."], "a": 0, "e": "Jeder Schritt braucht sein Rücksetzen durch den nächsten."}, {"t": "sc", "k": "IIC2", "q": "Wie formuliert ein Testteam einen Befund am besten?", "o": ["„In Schritt 4 bleibt Q1 an, erwartet war aus.“", "„Euer Programm ist falsch.“", "„Schritt 4 geht nicht.“", "„Schaut noch einmal alles durch.“"], "a": 0, "e": "Beobachtung und Erwartung, keine Bewertung."}, {"t": "sc", "k": "IC3", "q": "Nach einer kleinen Korrektur bleiben 10 Minuten. Was tun Sie?", "o": ["alle Testschritte von vorn durchführen", "nur den korrigierten Schritt testen", "das Protokoll des ersten Durchgangs verwenden", "auf den Test verzichten und den Kunden informieren"], "a": 0, "e": "Eine Änderung kann an anderer Stelle etwas verstellen."}]}</script>
+<script src="../assets/test.js"></script>
+</body></html>
