@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kundenfahrzeug: Ladeklappe und Vorladung – SuR · Technikerschule Bayreuth</title>
+<script src="https://bs1-et.github.io/BS1-Schaltseite/frei.js" data-standard="gesperrt"></script>
+<style>
+:root{--schule:#C62828;--schule-hell:#fdecec;--gruen:#2e7d32;--orange:#b84d00;--rot:#c62828;--ink:#1b1f24;--grau:#55606c;--linie:#d5dbe3;--hell:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:#eef1f5;line-height:1.45}
+header{background:#fff;border-bottom:4px solid var(--schule);padding:14px 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+header .logo{height:46px;align-self:center}
+header nav a{font-size:14px;color:var(--schule);font-weight:700;text-decoration:none;margin-right:14px}
+.k{font-size:13px;color:var(--schule);font-weight:800}
+header h1{margin:4px 0 0;font-size:26px;line-height:1.15}
+header p{margin:4px 0 0;color:var(--grau);font-size:14px}
+.prog{min-width:230px}.prog small{color:var(--grau);font-size:13px}
+.bar{height:10px;background:#dde3ea;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--gruen)}
+.lehrer{display:none;background:#fff8e1;border-bottom:1px solid #ffcc80;padding:8px 26px;font-size:14px}
+body.l1 .lehrer{display:block}
+.buehne{max-width:1200px;margin:18px auto 0;background:#cfe3f4;border-radius:14px 14px 0 0;overflow:hidden}
+.buehne svg{display:block;width:100%;height:auto}
+.ort{cursor:pointer}.ort .flag{fill:#fff;stroke:var(--schule);stroke-width:4}.ort text.n{fill:var(--schule);font-weight:800;font-size:24px;text-anchor:middle}
+.ort.zu .flag{stroke:#90a0ad;fill:#eef1f4}.ort.zu text.n{fill:#6b7882}
+.ort.done .flag{stroke:var(--gruen)}.ort.done text.n{fill:var(--gruen)}
+.ort.sel .flag{fill:var(--schule);stroke:var(--schule)}.ort.sel text.n{fill:#fff}
+.ort:hover .flag{stroke-width:6}
+.tabs{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);background:#fff;border-bottom:1px solid var(--linie)}
+.tabs button{font:inherit;font-size:14px;border:0;border-top:5px solid transparent;background:none;padding:9px 6px 11px;cursor:pointer;color:var(--ink)}
+.tabs button b{display:block;font-size:15px}.tabs button small{color:var(--grau)}
+.tabs .zu{color:var(--grau)}
+.tabs .sel{border-top-color:var(--schule);background:var(--schule-hell)}.tabs .done b{color:var(--gruen)}
+.tabs button:focus-visible{outline:3px solid #ffb300;outline-offset:-3px}
+main{max-width:1200px;margin:0 auto 24px;background:#fff;border-radius:0 0 14px 14px;box-shadow:0 2px 12px rgba(0,0,0,.06);padding:22px 28px}
+main h2{margin:2px 0 8px;font-size:25px;line-height:1.2}
+.q{background:var(--schule-hell);padding:12px 14px;border-radius:10px;margin:10px 0 14px;max-width:80ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--hell);border:1px solid var(--linie)}
+.chip.p{background:var(--schule);color:#fff;border-color:var(--schule)}
+.sp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+h3{font-size:16px;margin:18px 0 8px}
+ol.leit{margin:0;padding-left:20px}ol.leit li{margin:7px 0}
+ol.leit em{color:var(--schule);font-style:normal;font-size:13px;font-weight:700;margin-right:5px}
+.mat{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.mat a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink);background:var(--hell);border:1px solid var(--linie);border-radius:10px;padding:10px;font-size:15px;font-weight:600}
+.mat a:hover{border-color:var(--schule);background:#fff}
+.mat a b{font-size:12px;color:#fff;background:var(--grau);border-radius:6px;padding:2px 6px}
+.mat a.ab b{background:var(--schule)}.mat a.ts b{background:var(--orange)}.mat a.me b{background:var(--gruen)}
+.erg{display:block;font-size:12.5px;font-weight:700;color:var(--gruen)}.erg.offen{color:var(--orange)}
+.sim{border:1px solid var(--linie);border-radius:12px;padding:14px}
+.sim .reihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 9px}
+.sim .reihe>span{min-width:76px;font-weight:700;font-size:14px}
+.sim .tr{flex-wrap:nowrap}.sim .tr>span{min-width:30px}.sim .tr small{flex:1 1 40px}
+.sim button{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--schule);background:#fff;color:var(--schule);border-radius:8px;padding:6px 12px;cursor:pointer}
+.sim button[aria-pressed=true]{background:var(--schule);color:#fff}
+.sim button:focus-visible{outline:3px solid #ffb300}
+.sim svg{display:block;width:100%;max-width:430px;height:auto;margin:0 auto}
+.anz{border-radius:10px;padding:12px 14px;margin-top:6px;background:var(--hell);border-left:6px solid var(--grau)}
+.anz b.w{font-size:21px;display:block}.anz.gut{background:#e8f5e9;border-color:var(--gruen)}.anz.schlecht{background:#ffebee;border-color:var(--rot)}.anz.mittel{background:#fff3e0;border-color:#ef8a17}
+.sim label.c{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--linie);cursor:pointer}
+.sim small{color:var(--grau)}
+.schloss{border:2px dashed #90a0ad;border-radius:12px;padding:20px;max-width:70ch;margin-top:12px;background:var(--hell)}
+.schloss a{color:var(--schule);font-weight:700}
+.pult{width:100%;height:auto;display:block;margin-top:14px;border:1px solid var(--linie);border-radius:10px}
+.warn{border:2px solid var(--rot);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:15px}
+.hinweis{font-size:14px;color:var(--grau);margin-top:20px;border-top:1px solid var(--linie);padding-top:10px}
+footer{max-width:1200px;margin:0 auto;padding:0 28px 30px;font-size:13px;color:var(--grau)}
+@media(max-width:820px){.sp{grid-template-columns:minmax(0,1fr);gap:6px}header{padding:12px 14px}main{padding:18px 16px;border-radius:0}.buehne{margin-top:0;border-radius:0}
+.tabs{grid-template-columns:repeat(3,1fr)}.tabs small{display:none}.ort .flag{r:38px}.ort text.n{font-size:36px}}
+
+.tabs{grid-template-columns:repeat(5,1fr)}.sim input[type=range]{width:100%;accent-color:var(--schule)}.led{display:inline-block;padding:4px 10px;border-radius:99px;background:#e3e7eb;color:#55606c;font-size:13px;font-weight:700;margin:2px 4px 2px 0}.led.an{background:var(--gruen);color:#fff}.led.rot{background:var(--rot);color:#fff}
+@media(max-width:820px){.tabs{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <nav><a href="https://bs1-et.github.io/TFE1/">🏠 TFE 1</a><a href="https://bs1-et.github.io/TFE1/sur.html">⚙️ SuR</a><a href="https://bs1-et.github.io/BS1-Methoden/" target="_blank" rel="noopener">📘 Methoden</a></nav>
+  <div class="k">SuR · LG 1 und 2 · Technikerschule Fahrzeugtechnik und Elektromobilität</div>
+  <h1>Kundenfahrzeug: Ladeklappe und Vorladung</h1>
+  <p>Rotmaintal E-Umbau GmbH · 4 Aufträge · Kundenfahrzeug mit 400-V-Batterie</p>
+ </div>
+ <img class="logo" src="assets/logo_technikerschule.jpg" alt="Technikerschule Bayreuth">
+ <div class="prog"><small id="progtext"></small><div class="bar"><i id="progbar"></i></div></div>
+</header>
+<div class="lehrer">👩‍🏫 <b>Lehrermodus</b> ist an: Alle Aufträge sind offen. Ob die Klasse die Seite sieht, stellen Sie auf der Schaltseite ein. Ausschalten mit <code>?L0</code> an der Adresse.</div>
+<div class="buehne"><svg viewBox="0 0 1200 330" role="img" aria-label="Kleinwagen in der Werkstatt, Stationen sind unten als Reiter erreichbar">
+<rect width="1200" height="330" fill="#dfe6eb"/><path d="M0 0h1200v250H0z" fill="#eef3f6"/><path d="M0 250h1200v80H0z" fill="#b8c4cc"/>
+<g fill="#cfd9df" stroke="#90a4ae" stroke-width="3"><rect x="40" y="40" width="200" height="110"/><rect x="960" y="40" width="200" height="110"/></g><path d="M140 40v110M40 95h200M1060 40v110M960 95h200" stroke="#90a4ae" stroke-width="3"/>
+<path d="M250 262q-8-70 60-82l110-14 92-74q18-14 44-14h168q28 0 48 20l62 66 106 18q44 8 46 80z" fill="#fff" stroke="#37474f" stroke-width="6" stroke-linejoin="round"/>
+<path d="M452 168l80-62q10-8 24-8h70v70zM646 98h74q18 0 30 12l54 58H646z" fill="#cfe3f4" stroke="#37474f" stroke-width="4"/>
+<rect x="430" y="204" width="330" height="48" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="4"/><path d="M480 204v48M530 204v48M580 204v48M630 204v48M680 204v48M730 204v48" stroke="#2e7d32" stroke-width="3"/>
+<path d="M430 228H372M760 228h60" stroke="#ef6c00" stroke-width="7"/><circle cx="372" cy="228" r="9" fill="#ef6c00"/><circle cx="820" cy="228" r="9" fill="#ef6c00"/>
+<g fill="#263238"><circle cx="352" cy="264" r="44"/><circle cx="866" cy="264" r="44"/></g><g fill="#b0bec5"><circle cx="352" cy="264" r="20"/><circle cx="866" cy="264" r="20"/></g>
+<g id="orte"></g></svg></div>
+<div class="tabs" id="tabs"></div>
+<main id="panel"></main>
+<footer>Betriebe, Personen und Fahrzeuge sind frei erfunden. Bitte geben Sie in Tests nur Ihren Vornamen ein. Alle Ergebnisse bleiben in Ihrem Browser. Sie können genauso gut mit den Blättern auf Papier arbeiten. Erstellt für die Technikerschule an der Staatlichen Berufsschule I Bayreuth.</footer>
+<script>
+const V='sur3';
+const LS=[
+ {
+  "kurz": "Der Auftrag",
+  "ort": [
+   140,
+   95
+  ],
+  "titel": "Herr Reiter lässt umbauen",
+  "frage": "Nora Feldhaus: „Mit Tastern und Schützen allein kommen wir hier nicht mehr weit. Wir fangen klein an, mit der motorischen Ladeklappe. Danach geht es an die Einschaltfolge der Hochvoltbatterie.“",
+  "leit": [
+   [
+    "Lesen",
+    "Lesen Sie die Mails und den Überblick in der Leitsituation."
+   ],
+   [
+    "Einschätzen",
+    "Bearbeiten Sie den Eingangscheck, online oder auf Papier. Sie bekommen eine Empfehlung für Ihren Weg."
+   ],
+   [
+    "Sammeln",
+    "Führen Sie die Fahrzeugakte. Jeder Auftrag liefert ein Teil dazu."
+   ]
+  ],
+  "mat": [
+   [
+    "Leitsituation",
+    "210_SuR_Leitsituation_27",
+    "ab"
+   ],
+   [
+    "Eingangscheck auf Papier",
+    "212_SuR_Eingangscheck_27",
+    ""
+   ],
+   [
+    "Hilfekarten",
+    "290_SuR_Hilfekarten_27",
+    "me"
+   ],
+   [
+    "Punktmatrix",
+    "291_SuR_Punktmatrix_27",
+    "me"
+   ]
+  ],
+  "test": [
+   "Eingangscheck",
+   "212_SuR_Eingangscheck_27"
+  ],
+  "sim": "akte",
+  "akte": [
+   "Stromlaufplan und Prüfprotokoll der Ladeklappe",
+   "Zuordnungsliste, Programm und Testprotokoll der Klappe",
+   "Ablaufplan und Stellungnahme zur Vorladung",
+   "Geprüftes Programm und Übergabeprotokoll",
+   "Punktmatrix ausgefüllt"
+  ]
+ },
+ {
+  "nr": 1,
+  "kurz": "Ladeklappe",
+  "ort": [
+   320,
+   205
+  ],
+  "titel": "Die Ladeklappe, verdrahtet",
+  "ustd": 4,
+  "prod": "Stromlaufplan und Prüfprotokoll",
+  "frage": "Herr Reiter: „Meine Tochter ist vier und fasst überall hin. Wenn ihre Finger in der Klappe sind, muss die Klappe sofort wieder aufgehen.“",
+  "leit": [
+   [
+    "Verstehen",
+    "Wie kehren zwei Relais den Motor um?"
+   ],
+   [
+    "Planen",
+    "In welchen Pfad gehört welcher Endtaster?"
+   ],
+   [
+    "Aufbauen",
+    "Stimmt die Vorhersage mit dem Aufbau überein?"
+   ],
+   [
+    "Schützen",
+    "Was muss beim Einklemmen passieren?"
+   ],
+   [
+    "Suchen",
+    "Wo sitzt der Fehler im Messprotokoll?"
+   ]
+  ],
+  "mat": [
+   [
+    "Infoblatt 1",
+    "220_SuR_Infoblatt1_27",
+    ""
+   ],
+   [
+    "Arbeitsblatt 1",
+    "221_SuR_Arbeitsblatt1_27",
+    "ab"
+   ],
+   [
+    "Hilfekarten",
+    "290_SuR_Hilfekarten_27",
+    "me"
+   ],
+   [
+    "Punktmatrix",
+    "291_SuR_Punktmatrix_27",
+    "me"
+   ]
+  ],
+  "methode": [
+   [
+    "Teamarbeit",
+    "teamarbeit"
+   ],
+   [
+    "Feedback geben",
+    "feedback"
+   ]
+  ],
+  "test": [
+   "Test 1",
+   "226_SuR_Test1_27"
+  ],
+  "sim": "klappe",
+  "warn": "<b>Im Labor nur 24 V DC.</b> Kein Lastkreis. Umstecken nur bei ausgeschaltetem Netzteil, Aufbau vorher freigeben lassen."
+ },
+ {
+  "nr": 2,
+  "kurz": "LOGO!",
+  "ort": [
+   560,
+   140
+  ],
+  "titel": "Vom Draht zum Programm",
+  "ustd": 4,
+  "prod": "Zuordnungsliste, Programm und Testprotokoll",
+  "frage": "Nora Feldhaus: „Herr Reiter hat schon wieder Ideen, und jede neue Idee heißt: Kabel umstecken. Setzt die Klappe bitte auf die LOGO! um.“",
+  "leit": [
+   [
+    "Übersetzen",
+    "Welcher Baustein ersetzt welche Verdrahtung?"
+   ],
+   [
+    "Zuordnen",
+    "Welches Signal liefert jeder Eingang in Ruhe?"
+   ],
+   [
+    "Programmieren",
+    "Wie wird aus dem Plan ein Programm?"
+   ],
+   [
+    "Testen",
+    "Was darf auf keinen Fall passieren?"
+   ]
+  ],
+  "mat": [
+   [
+    "Infoblatt 2",
+    "230_SuR_Infoblatt2_27",
+    ""
+   ],
+   [
+    "Arbeitsblatt 2",
+    "231_SuR_Arbeitsblatt2_27",
+    "ab"
+   ],
+   [
+    "Hilfekarten",
+    "290_SuR_Hilfekarten_27",
+    "me"
+   ],
+   [
+    "Punktmatrix",
+    "291_SuR_Punktmatrix_27",
+    "me"
+   ]
+  ],
+  "methode": [
+   [
+    "Teamarbeit",
+    "teamarbeit"
+   ]
+  ],
+  "test": [
+   "Test 2",
+   "236_SuR_Test2_27"
+  ],
+  "sim": "eingang",
+  "warn": "<b>Im Labor nur 24 V DC.</b> Kein Lastkreis. Umstecken nur bei ausgeschaltetem Netzteil, Aufbau vorher freigeben lassen."
+ },
+ {
+  "nr": 3,
+  "kurz": "Vorladung",
+  "ort": [
+   600,
+   228
+  ],
+  "titel": "Warum vorladen?",
+  "ustd": 3,
+  "prod": "Ablaufplan und Stellungnahme",
+  "frage": "Ein Zulieferer schlägt vor: „Q1 und Q3 einschalten, eine halbe Sekunde warten, Q2 einschalten. Fertig.“",
+  "leit": [
+   [
+    "Rechnen",
+    "Wie groß wäre der Strom ohne Vorladung?"
+   ],
+   [
+    "Untersuchen",
+    "Wie schnell lädt der Kondensator?"
+   ],
+   [
+    "Entscheiden",
+    "In welchem Fall geht der Vorschlag schief?"
+   ],
+   [
+    "Planen",
+    "Welche Schritte und Übergänge braucht der Ablauf?"
+   ]
+  ],
+  "mat": [
+   [
+    "Infoblatt 3",
+    "240_SuR_Infoblatt3_27",
+    ""
+   ],
+   [
+    "Arbeitsblatt 3",
+    "241_SuR_Arbeitsblatt3_27",
+    "ab"
+   ],
+   [
+    "Hilfekarten",
+    "290_SuR_Hilfekarten_27",
+    "me"
+   ],
+   [
+    "Punktmatrix",
+    "291_SuR_Punktmatrix_27",
+    "me"
+   ]
+  ],
+  "methode": [
+   [
+    "Teamarbeit",
+    "teamarbeit"
+   ],
+   [
+    "Vortrag",
+    "vortrag"
+   ]
+  ],
+  "test": [
+   "Test 3",
+   "246_SuR_Test3_27"
+  ],
+  "sim": "vorladung",
+  "warn": "<b>400 V DC sind Hochvolt.</b> Sie arbeiten hier nur mit Plänen und Simulation."
+ },
+ {
+  "nr": 4,
+  "kurz": "Übergabe",
+  "ort": [
+   930,
+   140
+  ],
+  "titel": "Programmieren, testen, übergeben",
+  "ustd": 3,
+  "prod": "geprüftes Programm und Übergabeprotokoll",
+  "frage": "Nora Feldhaus: „Das Programm testet nicht ihr selbst, sondern ein anderes Team. Wer etwas gebaut hat, übersieht die eigenen Fehler.“",
+  "leit": [
+   [
+    "Festlegen",
+    "Welche Zahl steht für 95 % der Spannung?"
+   ],
+   [
+    "Übersetzen",
+    "Wann wird jeder Schritt gesetzt und zurückgesetzt?"
+   ],
+   [
+    "Testen",
+    "Was beobachtet das andere Team?"
+   ],
+   [
+    "Übergeben",
+    "Wie erklären Sie Herrn Reiter die Fehlerleuchte?"
+   ]
+  ],
+  "mat": [
+   [
+    "Infoblatt 4",
+    "250_SuR_Infoblatt4_27",
+    ""
+   ],
+   [
+    "Arbeitsblatt 4",
+    "251_SuR_Arbeitsblatt4_27",
+    "ab"
+   ],
+   [
+    "Hilfekarten",
+    "290_SuR_Hilfekarten_27",
+    "me"
+   ],
+   [
+    "Punktmatrix",
+    "291_SuR_Punktmatrix_27",
+    "me"
+   ]
+  ],
+  "methode": [
+   [
+    "Feedback geben",
+    "feedback"
+   ],
+   [
+    "Selbstreflexion",
+    "selbstreflexion"
+   ]
+  ],
+  "test": [
+   "Test 4",
+   "256_SuR_Test4_27"
+  ],
+  "sim": "kette",
+  "warn": "<b>Im Labor nur 24 V DC.</b> Kein Lastkreis. Umstecken nur bei ausgeschaltetem Netzteil, Aufbau vorher freigeben lassen."
+ }
+];
+const PDF=n=>'pdf/'+n+'.pdf', M='https://bs1-et.github.io/BS1-Methoden/#';
+function lies(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function setze(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+let LEHRER=/[?&]L1\b/.test(location.search);
+if(/[?&]L0\b/.test(location.search)){try{localStorage.removeItem('bs1-lehrer')}catch(e){}}else if(LEHRER)setze('bs1-lehrer','1');else LEHRER=lies('bs1-lehrer')==='1';
+if(LEHRER)document.body.classList.add('l1');
+const N=LS.length-1;
+const erg=id=>{try{return JSON.parse(lies(V+'k-test-'+id)||'null')}catch(e){return null}};
+const ok=l=>{const e=l.nr&&erg(l.test[1]);return !!(e&&e.best>=80)};
+const frei=i=>LEHRER||i<=1||ok(LS[i-1]);
+let sel=Math.min(N,Math.max(0,parseInt(lies(V+'k-schritt')||'0',10)||0)), uhr=null;
+const kl=(l,i)=>(frei(i)?'':'zu ')+(ok(l)?'done ':'')+(i===sel?'sel':'');
+function waehle(i){sel=i;setze(V+'k-schritt',i);zeichne()}
+function nav(){
+ document.getElementById('orte').innerHTML=LS.map((l,i)=>`<g class="ort ${kl(l,i)}" data-i="${i}"><circle class="flag" cx="${l.ort[0]}" cy="${l.ort[1]}" r="25"/><text class="n" x="${l.ort[0]}" y="${l.ort[1]}" dy=".35em">${l.nr||'!'}</text></g>`).join('');
+ document.getElementById('tabs').innerHTML=LS.map((l,i)=>`<button type="button" data-i="${i}" class="${kl(l,i)}" ${i===sel?'aria-current="step"':''}><b>${l.nr?'Auftrag '+l.nr:'Start'}${ok(l)?' ✓':frei(i)?'':' 🔒'}</b>${l.kurz}<br><small>${l.nr?l.ustd+' UStd.':'Leitsituation'}</small></button>`).join('');
+ document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>waehle(+b.dataset.i));
+ const n=LS.slice(1).filter(ok).length;
+ document.getElementById('progtext').textContent=n+' von '+N+' Tests bestanden';
+ document.getElementById('progbar').style.width=n/N*100+'%';
+}
+const pdf=([t,f,c])=>`<a class="${c}" href="${PDF(f)}" target="_blank" rel="noopener"><b>PDF</b>${t}</a>`;
+function test(t,nr){const e=erg(t[1]);return `<a class="ts" href="tests/${t[1]}.html"><b>${nr?'Test':'Check'}</b><span>${t[0]}${nr?'':' online'}${e?`<span class="erg${e.best>=80||!nr?'':' offen'}">bestes Ergebnis ${e.best} %</span>`:''}</span></a>`}
+function panel(){
+ clearInterval(uhr);uhr=null;
+ const l=LS[sel],P=document.getElementById('panel');
+ const kopf=`<div class="k">${l.nr?'Auftrag '+l.nr+' · '+l.ustd+' UStd.':'Start'}</div><h2>${l.titel}</h2>${l.nr?`<div class="chips"><span class="chip p">Handlungsprodukt: ${l.prod}</span></div>`:''}`;
+ if(!frei(sel)){const v=LS[sel-1];P.innerHTML=kopf+`<div class="schloss"><b>🔒 Noch gesperrt</b><p>Dieser Auftrag wird frei, sobald Test ${v.nr} mit mindestens 80 % bestanden ist.</p>${frei(sel-1)?`<a href="tests/${v.test[1]}.html">Zu Test ${v.nr}</a>`:'Arbeiten Sie sich Auftrag für Auftrag vor.'}</div>`;return}
+ P.innerHTML=kopf+`<div class="q">${l.frage}</div>
+ <div class="sp"><div><h3>${l.nr?'Leitfragen':'So starten Sie'}</h3><ol class="leit">${l.leit.map(([p,t])=>`<li><em>${p}</em>${t}</li>`).join('')}</ol>
+ <h3>Material</h3><div class="mat">${l.mat.map(pdf).join('')}${(l.methode||[]).map(([t,a])=>`<a class="me" href="${M}${a}" target="_blank" rel="noopener"><b>Methode</b>${t}</a>`).join('')}${test(l.test,l.nr)}</div>
+ ${l.warn?`<div class="warn">${l.warn}</div>`:''}</div><div id="sim"></div></div>
+ <p class="hinweis">${l.nr?`Danach: Punktmatrix ausfüllen. Den Test können Sie beliebig oft wiederholen. Ab 80 % ist er bestanden${l.nr<N?', und der nächste Auftrag wird frei':''}.`:'Auftrag 1 ist offen. Die weiteren Aufträge werden nach bestandenem Test frei.'}</p>`;
+ SIM[l.sim](document.getElementById('sim'),l);
+}
+const B=(g,v,t)=>`<button type="button" data-g="${g}" data-v="${v}">${t}</button>`;
+const led=(t,an,rot)=>`<span class="led ${an?(rot?'rot':'an'):''}">${t}: ${an?'an':'aus'}</span>`;
+/* Gerüst: Z = Zustand, html(Z) liefert den Inhalt, klick(k,Z) ändert ihn. Knöpfe mit data-k, Wahlknöpfe mit data-g/data-v */
+function gerüst(s,titel,Z,html,klick){
+ const zeig=()=>{const a=document.activeElement,m=a&&s.contains(a)&&(a.dataset.k?`[data-k="${a.dataset.k}"]`:a.dataset.g?`[data-g="${a.dataset.g}"][data-v="${a.dataset.v}"]`:'');
+  s.innerHTML=`<h3>Ausprobieren: ${titel}</h3><div class="sim">${html(Z)}</div>`;
+  s.querySelectorAll('[data-g]').forEach(b=>{b.setAttribute('aria-pressed',String(Z[b.dataset.g]===b.dataset.v));b.onclick=()=>{Z[b.dataset.g]=b.dataset.v;klick('wahl',Z,b.dataset.g);zeig()}});
+  s.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{klick(b.dataset.k,Z);zeig()});
+  if(m){const n=s.querySelector(m);if(n)n.focus({preventScroll:true})}};
+ zeig();return zeig}
+const K=(k,t,an)=>`<button type="button" data-k="${k}"${an===undefined?'':` aria-pressed="${!!an}"`}>${t}</button>`;
+const anz=(art,w,t)=>`<div class="anz ${art}" aria-live="polite"><b class="w">${w}</b>${t}</div>`;
+const SIM={
+ akte(s,l){let h=[];try{h=JSON.parse(lies(V+'k-akte')||'[]')}catch(e){}if(!Array.isArray(h))h=[];
+  s.innerHTML=`<h3>Ihre Fahrzeugakte: Was ist schon drin?</h3><div class="sim">${l.akte.map((t,i)=>`<label class="c"><input type="checkbox" value="${i}" ${h.includes(i)?'checked':''}><span>${t}</span></label>`).join('')}<div class="anz" aria-live="polite"></div></div>`;
+  const akt=()=>{h=[...s.querySelectorAll('input:checked')].map(x=>+x.value);setze(V+'k-akte',JSON.stringify(h));const A=s.querySelector('.anz'),v=h.length===l.akte.length;A.className='anz '+(v?'gut':'');A.textContent=v?'Vollständig. Die Akte ist bereit für die Übergabe.':h.length+' von '+l.akte.length+' Teilen abgelegt.'};
+  s.querySelectorAll('input').forEach(x=>x.onchange=akt);akt()},
+ schuetz(s){
+  const F={spule:['Spule unterbrochen','Die Spannung kommt an, der Widerstand der Spule ist aber OL.'],steuer:['Steuerspannung fehlt','Die Spule ist heil, an A1–A2 kommen 0 V an. Der Fehler liegt davor.'],anker:['Anker klemmt','Spannung und Spule sind in Ordnung, trotzdem bewegt sich nichts.'],kleber:['Hauptkontakt klebt','Die Spule ist stromlos, 21–22 bleibt trotzdem offen. Q10 trennt die Batterie nicht mehr.']};
+  const Mz={u:'Spannung A1–A2, EIN gedrückt',r:'Widerstand der Spule, abgeklemmt',o:'Spiegelkontakt 21–22, EIN losgelassen'};
+  const wert=(f,k)=>k==='u'?(f==='steuer'?'0 V':'12 V'):k==='r'?(f==='spule'?'OL':'30 Ω'):(f==='kleber'?'offen':'geschlossen');
+  const neu=Z=>{const a=Object.keys(F).filter(x=>x!==Z.f);Z.f=a[Math.floor(Math.random()*a.length)];Z.m={};Z.w=null};
+  const Z={f:null};neu(Z);
+  gerüst(s,'Fehlersuche am Batterieschütz Q10',Z,Z=>{const n=Object.keys(Z.m).length,fertig=n===3;
+   return `<p>An einem Übungsschütz (12 V DC, Spule 30 Ω) steckt ein Fehler. Messen Sie erst, dann entscheiden Sie sich.</p><div class="reihe"><span>Messen</span>${Object.keys(Mz).map(k=>K(k,Mz[k])).join('')}</div>${n?`<table style="width:100%;font-size:14px;margin-bottom:8px">${Object.keys(Z.m).map(k=>`<tr><td>${Mz[k]}</td><td><b>${Z.m[k]}</b></td></tr>`).join('')}</table>`:''}
+   <div class="reihe"><span>Diagnose</span>${Object.keys(F).map(k=>`<button type="button" data-k="d-${k}" aria-pressed="${Z.w===k}" ${fertig?'':'disabled style="opacity:.45"'}>${F[k][0]}</button>`).join('')}</div>`+
+   (Z.w?(Z.w===Z.f?anz('gut','Richtig',F[Z.f][1]+' '+K('neu','Nächster Fehler')):anz('mittel','Passt nicht zu allen Messwerten','Welche Messung ist auffällig?')):anz('',fertig?'Welcher Fehler passt zu allen drei Werten?':'Noch '+(3-n)+' Messung'+(n===2?'':'en'),'Den Widerstand misst man nur spannungsfrei und bei abgeklemmter Spule.'))},
+   (k,Z)=>{if(Mz[k])Z.m[k]=wert(Z.f,k);else if(k==='neu')neu(Z);else if(k.startsWith('d-'))Z.w=k.slice(2)})},
+ halten(s){gerüst(s,'Tippen oder Halten?',{p:'tipp',q:false,s2:false,d:false,n:false,t:''},Z=>`<div class="reihe"><span>Schaltung</span>${B('p','tipp','Tippbetrieb')}${B('p','halt','Selbsthaltung')}</div>
+   <div class="reihe"><span>Bedienen</span>${K('s2','S2 EIN '+(Z.s2?'loslassen':'drücken und halten'),Z.s2)}${K('s1','S1 AUS kurz drücken')}${K('n','S0 NOT-AUS '+(Z.n?'entriegeln':'drücken'),Z.n)}</div><div class="reihe"><span>Fahrzeug</span>${K('d','Deckel '+(Z.d?'schließen':'öffnen'),Z.d)}${K('u','Bordnetz kurz aus')}</div>`+
+   anz(Z.q?'gut':'',Z.q?'Q10 angezogen, fahrbereit':'Q10 abgefallen',Z.t||'Probieren Sie jede Schaltung aus. Sagen Sie vorher, was passiert.')+`<p><small>Meldeleuchte P1 ${Z.q?'an':'aus'}. Aus heißt nicht spannungsfrei: Q10 könnte kleben.</small></p>`,
+   (k,Z)=>{const weg=()=>!Z.d&&!Z.n,h=Z.p==='halt',vor=Z.q;
+    if(k==='wahl'){Z.q=false;Z.s2=false;Z.d=false;Z.n=false;Z.t='';return}
+    if(k==='s2'){Z.s2=!Z.s2;Z.q=weg()&&(Z.s2||(h&&Z.q));Z.t=Z.s2?(Z.q?'EIN ist gedrückt, die Spule hat Spannung.':'Der Stromkreis ist an anderer Stelle offen.'):Z.q?'Losgelassen: Der Haltekontakt 13–14 übernimmt.':vor?'Losgelassen: Ohne Haltekontakt fällt Q10 sofort ab.':''}
+    if(k==='s1'){Z.q=weg()&&Z.s2;Z.t=vor?(Z.s2?'Q10 fällt ab. Weil EIN noch gedrückt ist, zieht es nach dem Loslassen von AUS wieder an.':'AUS trennt die Spule. Q10 bleibt danach abgefallen.'):'Q10 war schon abgefallen.'}
+    if(k==='n'){Z.n=!Z.n;Z.q=weg()&&Z.s2;Z.t=Z.n?'NOT-AUS ist eingerastet.':'Entriegeln allein startet nichts'+(Z.s2?', aber EIN ist noch gedrückt!':'. Es braucht einen neuen Druck auf EIN.')}
+    if(k==='d'){Z.d=!Z.d;Z.q=weg()&&Z.s2;Z.t=Z.d?'Die Pilotlinie ist offen, Q10 fällt ab.':'Deckel zu'+(Z.s2?': EIN ist noch gedrückt, deshalb zieht Q10 sofort wieder an. Genau das wäre mit einem festgebundenen Taster gefährlich.':'. Kein Anlauf von allein: Erst EIN startet neu.')}
+    if(k==='u'){Z.q=weg()&&Z.s2;Z.t=Z.s2?'Spannung zurück, EIN noch gedrückt: Q10 zieht sofort an.':'Spannung zurück: Q10 bleibt abgefallen, bis jemand EIN drückt.'}
+   })},
+ wende(s){gerüst(s,'Fahrtrichtung',{p:'ohne',a:false,b:false,r:'0',kn:0},Z=>`<div class="reihe"><span>Schaltung</span>${B('p','ohne','ohne Schutz')}${B('p','verr','mit Verriegelung')}${B('p','b2','Verriegelung und B2')}</div><div class="reihe"><span>Wagen</span>${B('r','0','steht')}${B('r','1','rollt')}</div>
+   <div class="reihe"><span>Taster</span>${K('v','S4 vorwärts')}${K('z','S3 rückwärts')}${K('s1','S1 AUS')}</div>
+   ${led('Q11',Z.a)}${led('Q12',Z.b)}`+(Z.kn===1?anz('schlecht','Kurzschluss!','Q11 und Q12 sind gleichzeitig angezogen. Plus und Minus sind direkt verbunden, F11 löst aus. '+K('neu','F11 ersetzen')):Z.kn===2?anz('schlecht','Stromstoß!','Der Motor wird bei rollendem Wagen umgepolt. Batteriespannung und Gegenspannung addieren sich, der Strom ist sehr hoch. '+K('neu','Noch einmal')):anz(Z.a||Z.b?'gut':'',Z.a?'Vorwärts gewählt':Z.b?'Rückwärts gewählt':'Keine Richtung gewählt',Z.t||'Versuchen Sie, einen Schaden auszulösen: beide Tasten nacheinander, oder AUS und Gegenrichtung bei rollendem Wagen.')),
+   (k,Z,g)=>{if(k==='neu'||(k==='wahl'&&g==='p')){Z.a=Z.b=false;Z.kn=0;Z.t='';Z.lr=null;if(k==='neu')Z.r='0';return}
+    if(k==='wahl'){Z.t='';if(Z.r==='0')Z.lr=null;else if(Z.a||Z.b)Z.lr=Z.a?'a':'b';return}
+    if(Z.kn)return;if(k==='s1'){Z.a=Z.b=false;Z.t='Beide Schütze sind abgefallen.';return}
+    const ich=k==='v'?'a':'b',and=k==='v'?'b':'a';if(Z[ich]){Z.t='Diese Richtung ist schon gewählt.';return}
+    if(Z.p==='b2'&&Z.r==='1'){Z.t='B2 ist offen, weil der Wagen rollt. Der Befehl bleibt ohne Wirkung.';return}
+    if(Z[and]&&Z.p!=='ohne'){Z.t='Die Verriegelung 21–22 sperrt. Erst AUS drücken.';return}
+    if(Z[and]){Z[ich]=true;Z.kn=1;return}
+    Z[ich]=true;Z.t='';if(Z.r==='1'&&Z.lr===and)Z.kn=2;else if(Z.r==='1')Z.lr=ich})},
+ klappe(s){const Z={p:'ohne',x:50,k:0,f:false,t:''};
+  const zeig=gerüst(s,'Ladeklappe',Z,Z=>`<div class="reihe"><span>Schaltung</span>${B('p','ohne','ohne B5')}${B('p','mit','mit Einklemmschutz B5')}</div>
+   <svg viewBox="0 0 400 130" role="img" aria-label="Ladeklappe ${Math.round(Z.x)} Prozent offen"><rect x="30" y="20" width="340" height="90" rx="10" fill="#eceff1" stroke="#37474f" stroke-width="3"/><rect x="${40+Z.x*1.6}" y="30" width="${320-Z.x*3.2+0.01}" height="70" rx="6" fill="#90a4ae"/><text x="200" y="125" text-anchor="middle" font-size="13" fill="#37474f">${Math.round(Z.x)} % offen</text>${Z.f?'<circle cx="200" cy="65" r="13" fill="#ffb74d" stroke="#e65100" stroke-width="3"/>':''}</svg>
+   <div class="reihe"><span>Taster</span>${K('s6','S6 auf')}${K('s7','S7 zu')}${K('s8','S8 Stopp')}${K('f',Z.f?'Finger weg':'Finger in die Klappe',Z.f)}</div>${led('K2 auf',Z.k===1)}${led('K3 zu',Z.k===-1)}${led('P2',Z.k!==0)}${led('B3 offen',Z.x>=100)}${led('B4 zu',Z.x<=0)}`+anz(Z.art||'',Z.k===1?'Klappe öffnet':Z.k===-1?'Klappe schließt':'Klappe steht',Z.t),
+   (k,Z)=>{Z.art='';if(k==='wahl'){Z.k=0;Z.f=false;Z.x=50;Z.t='';return}
+    if(k==='f'){Z.f=!Z.f&&Z.x>8;Z.t='';return}
+    if(k==='s8'){Z.k=0;Z.t='S8 unterbricht den gemeinsamen Pfad.';return}
+    if(k==='s6'){if(Z.k===-1)Z.t='Gesperrt: K3 ist angezogen, sein Öffner liegt vor K2.';else if(Z.x>=100)Z.t='B3 ist betätigt: In diese Richtung geht es nicht weiter.';else{Z.k=1;Z.t=''}}
+    if(k==='s7'){if(Z.k===1)Z.t='Gesperrt: K2 ist angezogen, sein Öffner liegt vor K3.';else if(Z.x<=0)Z.t='B4 ist betätigt: In diese Richtung geht es nicht weiter.';else{Z.k=-1;Z.t=''}}});
+  uhr=setInterval(()=>{if(!Z.k)return;Z.x=Math.max(0,Math.min(100,Z.x+Z.k*4));
+   if(Z.k===-1&&Z.f&&Z.x<=8){if(Z.p==='mit'){Z.k=1;Z.art='gut';Z.t='B5 wurde betätigt: K3 fällt ab, K2 zieht an. Die Klappe gibt den Finger frei.'}else{Z.k=0;Z.x=8;Z.art='schlecht';Z.t='Finger eingeklemmt! Nur der Motor am Anschlag hält an. Niemand öffnet von selbst.'}}
+   if(Z.x>=100&&Z.k===1){Z.k=0;Z.t='Endlage: B3 beendet die Fahrt.'}if(Z.x<=0&&Z.k===-1){Z.k=0;Z.t='Endlage: B4 beendet die Fahrt.'}zeig()},120)},
+ eingang(s){const Z={c:'NC',b:'0',l:'ganz',p:'0'};
+  gerüst(s,'Was sieht das Programm?',Z,Z=>{const i=((Z.c==='NC')!==(Z.b==='1'))&&Z.l==='ganz'?1:0,erk=Z.p==='1'?1-i:i,gedr=Z.b==='1';
+   return `<div class="reihe"><span>Taster</span>${B('c','NC','Öffner')}${B('c','NO','Schließer')}</div><div class="reihe"><span>Zustand</span>${B('b','0','losgelassen')}${B('b','1','gedrückt')}</div><div class="reihe"><span>Leitung</span>${B('l','ganz','ganz')}${B('l','bruch','gebrochen')}</div><div class="reihe"><span>Programm</span>${B('p','0','„gedrückt“ = I1')}${B('p','1','„gedrückt“ = NICHT I1')}</div>`+
+   anz(Z.l==='ganz'?(erk===(gedr?1:0)?'gut':'mittel'):'','Eingang I1 = '+i,'Das Programm meint: „Taster '+(erk?'gedrückt':'nicht gedrückt')+'“. '+(Z.l==='bruch'?(erk?'Beim AUS-Taster ist das die sichere Seite: Die Anlage schaltet ab.':'Beim AUS-Taster wäre das gefährlich: Der Fehler bleibt verborgen.'):erk===(gedr?1:0)?'Das stimmt.':'Das stimmt nicht. Öffner müssen im Programm umgekehrt werden.'))+'<p><small>Welche Kombination passt für einen AUS-Taster, welche für einen EIN-Taster?</small></p>'},()=>{})},
+ vorladung(s){const FA={ok:'alles in Ordnung',r1:'R1 unterbrochen',last:'Verbraucher ist schon an'},Z={f:'ok',st:'zeit',R:100};
+  const zeig=gerüst(s,'Vorladung untersuchen',Z,Z=>{const R=Z.R,C=.001,U=400,RL=Z.f==='last'?300:Infinity,Ue=Z.f==='r1'?0:U*(RL===Infinity?1:RL/(R+RL)),Rp=RL===Infinity?R:R*RL/(R+RL),tau=Rp*C;
+   const u=t=>Z.f==='r1'?0:Ue*(1-Math.exp(-t/tau));let tq=null;if(Z.st==='zeit')tq=.5;else if(Ue>380){tq=-tau*Math.log(1-380/Ue)}if(tq!==null&&Z.st==='span'&&tq>1)tq=null;
+   const X=t=>50+t*320,Y=v=>170-v*.36;let p='';for(let i=0;i<=100;i++){const t=i/100;p+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(u(t)).toFixed(1)}
+   const uq=tq!==null?u(tq):null,I=uq!==null?(U-uq)/.1:0;
+   return `<div class="reihe"><span>Fall</span>${Object.keys(FA).map(k=>B('f',k,FA[k])).join('')}</div><div class="reihe"><span>Q2 schließt</span>${B('st','zeit','immer nach 0,5 s')}${B('st','span','ab 380 V, höchstens 1 s warten')}</div>
+   <label>Vorladewiderstand R1 = <b>${R} Ω</b><input type="range" min="50" max="400" step="10" value="${R}" aria-label="Vorladewiderstand"></label>
+   <svg viewBox="0 0 400 200" role="img" aria-label="Verlauf der Kondensatorspannung über eine Sekunde"><path d="M50 20V170H378" fill="none" stroke="#37474f" stroke-width="2"/><path d="M50 ${Y(380)}H370" stroke="#b84d00" stroke-dasharray="6 5" stroke-width="2"/><text x="368" y="${Y(380)+16}" font-size="12" text-anchor="end" fill="#b84d00">95 % = 380 V</text><path d="${p}" fill="none" stroke="#1565c0" stroke-width="4"/>${tq!==null?`<path d="M${X(tq)} 20V170" stroke="${I>300?'#c62828':'#2e7d32'}" stroke-width="3"/><text x="${X(tq)+(tq>.8?-5:5)}" y="164" font-size="12" text-anchor="${tq>.8?'end':'start'}" fill="${I>300?'#c62828':'#2e7d32'}">Q2 schließt</text>`:''}<text x="44" y="${Y(400)+4}" font-size="11" text-anchor="end">400 V</text><text x="44" y="174" font-size="11" text-anchor="end">0</text><text x="370" y="188" font-size="11" text-anchor="end">1 s</text></svg>`+
+   (tq===null?anz('gut','Abgeschaltet mit Fehler','In 1 s wurden 380 V nicht erreicht. Q2 bleibt offen, es entsteht kein Schaden.'+(Z.f==='ok'?' Der Widerstand ist für diese Wartezeit zu groß.':'')):I>300?anz('schlecht','Stromstoß rund '+Math.round(I/10)*10+' A','C1 hat erst '+Math.round(uq)+' V. Beim Schließen von Q2 begrenzen nur 0,1 Ω den Strom.'):anz('gut','Q2 schließt sicher','C1 hat '+Math.round(uq)+' V, der Ausgleichsstrom ist rund '+Math.round(I)+' A.'))+`<p><small>U = 400 V, C1 = 1000 µF, Leitungen und Batterie 0,1 Ω (Unterrichtswerte). Grenze für die Ampel in dieser Simulation: 300 A.</small></p>`},()=>{});
+  const reg=()=>{const r=s.querySelector('input[type=range]');if(r)r.onchange=()=>{Z.R=+r.value;neu()}},neu=()=>{zeig();reg()};
+  s.addEventListener('click',()=>setTimeout(reg,0));reg()},
+ kette(s){const Z={m:0,t:0,u:0,i3:1};const NA=['Kein Schritt','M1 Prüfen','M2 Vorladen','M3 Übergeben','M4 Fahrbereit','M5 Fehler'];
+  const zeig=gerüst(s,'Schrittkette der Einschaltfolge',Z,Z=>`<div class="reihe"><span>Bedienen</span>${K('s2','S2 Start')}${K('s1','S1 AUS')}${K('s9','S9 Quittieren')}${K('b1','Pilotlinie '+(Z.i3?'öffnen':'schließen'),!Z.i3)}</div>
+   <div class="reihe"><span>AI1: ${Z.u.toLocaleString('de-DE')} V</span>${[0,5,8,9.6].map(v=>K('u'+v,v.toLocaleString('de-DE')+' V',Z.u===v)).join('')}</div><p><small>Die Knöpfe spielen das Potentiometer: 10 V entsprechen 400 V an C1. Im Programm steht dafür die Zahl ${Math.round(Z.u*100)}.</small></p>
+   ${led('Q1 Minus',Z.m>=1&&Z.m<=4)}${led('Q3 Vorladung',Z.m===2||Z.m===3)}${led('Q2 Plus',Z.m===3||Z.m===4)}${led('Q4 Fehler',Z.m===5,1)}`+anz(Z.m===4?'gut':Z.m===5?'schlecht':Z.m?'mittel':'',NA[Z.m],Z.m===2?`Zeitüberwachung: noch ${Math.max(0,Math.ceil(10-Z.t))} s (hier 10 s statt 30 s).`:Z.m===5?'Der Fehler bleibt stehen, bis jemand quittiert.':Z.m===4?'Batterie und Antrieb sind verbunden.':Z.m===0?'Wartet auf S2.':'Kurzer Zwischenschritt.'),
+   (k,Z)=>{const geh=m=>{Z.m=m;Z.t=0};
+    if(k==='s2'&&Z.m===0&&Z.i3)geh(Z.u<1?1:5);
+    if(k==='s1'&&Z.m<5)geh(0);if(k==='s9'&&Z.m===5)geh(0);if(k==='b1'){Z.i3=1-Z.i3;if(!Z.i3&&Z.m<5)geh(0)}if(k[0]==='u')Z.u=+k.slice(1);if(Z.m===1&&Z.u>=1)geh(5)});
+  uhr=setInterval(()=>{if(!Z.m||Z.m>3)return;const a=Z.m,r=Math.ceil(Z.t);Z.t+=.1;const g=m=>{Z.m=m;Z.t=0};
+   if(Z.m===1&&Z.t>=.8)g(2);else if(Z.m===2){if(Z.u>=9.5)g(3);else if(Z.t>=10)g(5)}else if(Z.m===3&&Z.t>=.8)g(4);if(a!==Z.m||r!==Math.ceil(Z.t))zeig()},100)}
+};
+function zeichne(){nav();panel()}
+
+/* Schaltzeichen nach IEC 60617, gleiche Form wie auf den Blättern */
+const F='#1b2630',Li=(a,b,c,d,x='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${F}" stroke-width="3" ${x}/>`,Tx=(x,y,t,a='start',f=F,s=14)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}" fill="${f}" font-weight="700">${t}</text>`;
+function bild(art,bet,ganz,raetsel){
+ const x=130,zu=(art==='NO')===bet, d=zu&&ganz; let g=Li(x,20,x,62)+Li(x,98,x,120)+`<circle cx="${x}" cy="20" r="6" fill="#fff" stroke="${F}" stroke-width="3"/>`;
+ if(raetsel)g+=`<rect x="${x-34}" y="46" width="68" height="66" rx="8" fill="#eceff1" stroke="${F}" stroke-width="3"/>`+Tx(x,88,'?','middle',F,28);
+ else if(art==='NO')g+=bet?Li(x,98,x,62):Li(x,98,x-22,60);
+ else g+=Li(x-1,62,x+20,62)+(bet?Li(x,98,x+40,64):Li(x,98,x+25,54));
+ const ax=bet?66:52, ex=raetsel?x-36:art==='NO'?x-(bet?2:12):x+(bet?18:10);
+ g+=`<path d="M${ax+12} 66h-11v28h11" fill="none" stroke="${F}" stroke-width="3"/>`+Li(ax+4,80,ex,80,'stroke-dasharray="7 5"');
+ if(bet)g+=`<path d="M22 80h24m-8-7l8 7-8 7" fill="none" stroke="#1565c0" stroke-width="4"/>`;
+ if(!raetsel)g+=art==='NO'?Tx(x+10,48,'3')+Tx(x+10,118,'4'):Tx(x+32,46,'1')+Tx(x+32,118,'2');
+ g+=(ganz||raetsel)?Li(x,120,x,176):Li(x,120,x,136)+Li(x,160,x,176)+`<path d="M${x-10} 138l20 20m0-20l-20 20" stroke="#c62828" stroke-width="4"/>`+Tx(x+18,153,'Drahtbruch','start','#c62828');
+ g+=`<circle cx="${x}" cy="176" r="6" fill="#fff" stroke="${F}" stroke-width="3"/>`;
+ g+=`<path d="M${x+6} 20H300Q312 20 312 40V52M${x+6} 176H300Q312 176 312 160V150" fill="none" stroke="#c62828" stroke-width="3"/><rect x="256" y="52" width="112" height="98" rx="12" fill="#fdd835" stroke="${F}" stroke-width="3"/><rect x="268" y="64" width="88" height="38" rx="4" fill="#dfe8d8" stroke="${F}"/>`+Tx(312,90,d?'0,2 Ω':'OL','middle',F,20)+Tx(312,130,d?'🔊 piept':'still','middle',d?'#1b5e20':F);
+ return `<svg viewBox="0 0 400 196" role="img" aria-label="Kontakt ${bet?'betätigt':'unbetätigt'}, Messgerät ${d?'zeigt Durchgang':'zeigt keinen Durchgang'}">${g}</svg>`;
+}
+
+Object.assign(SIM,{
+ kontakt(s){
+  let Z={m:'lern',k:'NC',b:'0',l:'ganz'},R=null,wahl=null;
+  const neu=()=>{const a=[['NO',true],['NC',true],['NO',false]][Math.floor(Math.random()*3)];R={art:a[0],ganz:a[1],un:false,be:false};wahl=null;Z.b='0'};
+  const zeig=()=>{
+   const bet=Z.b==='1',lern=Z.m==='lern';let h=`<h3>Ausprobieren: Kontaktprüfer</h3><div class="sim"><div class="reihe">${B('m','lern','Kontakt einstellen')}${B('m','raet','Unbekannter Kontakt')}</div>`;
+   if(lern){const ganz=Z.l==='ganz',nc=Z.k==='NC',d=(nc!==bet)&&ganz;
+    h+=bild(Z.k,bet,ganz)+`<div class="reihe"><span>Kontakt</span>${B('k','NC','Öffner')}${B('k','NO','Schließer')}</div><div class="reihe"><span>Taster</span>${B('b','0','losgelassen')}${B('b','1','gedrückt')}</div><div class="reihe"><span>Leitung</span>${B('l','ganz','ganz')}${B('l','bruch','gebrochen')}</div>`;
+    const gef=!ganz&&!nc;
+    h+=`<div class="anz ${ganz?'':gef?'schlecht':'mittel'}" aria-live="polite"><b class="w">${d?'Durchgang':'Kein Durchgang'}</b>${ganz?(nc?(bet?'Der Öffner ist gedrückt und deshalb offen.':'Der Öffner ist in Ruhe geschlossen.'):(bet?'Der Schließer ist gedrückt und deshalb geschlossen.':'Der Schließer ist in Ruhe offen.')):nc?'Für die Steuerung sieht der Drahtbruch genauso aus wie ein gedrückter Taster.':'Für die Steuerung sieht der Drahtbruch genauso aus wie ein losgelassener Taster. Auch Drücken ändert nichts mehr.'}</div><p><small>Überlegen Sie: Der Taster ist der AUS-Taster eines laufenden Antriebs. Bei welcher Kontaktart ist der Drahtbruch gefährlich?</small></p>`;
+   }else{ if(bet)R.be=true;else R.un=true;
+    const fertig=R.un&&R.be,soll=!R.ganz?'BR':R.art,name={NO:'ein Schließer',NC:'ein Öffner',BR:'eine unterbrochene Leitung oder ein defekter Kontakt'};
+    h+=bild(R.art,bet,R.ganz,true)+`<div class="reihe"><span>Taster</span>${B('b','0','losgelassen')}${B('b','1','gedrückt')}</div><div class="reihe"><span>Das ist</span>${['NC','NO','BR'].map(v=>`<button type="button" data-w="${v}" aria-pressed="${wahl===v}" ${fertig?'':'disabled style="opacity:.45"'}>${{NC:'Öffner',NO:'Schließer',BR:'defekt'}[v]}</button>`).join('')}</div>`;
+    h+=`<div class="anz ${wahl?(wahl===soll?'gut':'mittel'):''}" aria-live="polite">${wahl?(wahl===soll?`<b class="w">Richtig</b>Es ist ${name[soll]}. <button type="button" data-neu="1">Nächster Kontakt</button>`:'<b class="w">Noch nicht</b>Vergleichen Sie die Anzeige losgelassen und gedrückt noch einmal.'):fertig?'Sie haben beide Zustände gemessen. Entscheiden Sie sich.':'Messen Sie den Kontakt losgelassen und gedrückt. Erst dann können Sie entscheiden.'}</div>`;
+   }
+   s.innerHTML=h+'</div>';
+   s.querySelectorAll('button[data-g]').forEach(b=>{b.setAttribute('aria-pressed',String(Z[b.dataset.g]===b.dataset.v));b.onclick=()=>{const g=b.dataset.g,v=b.dataset.v;Z[g]=v;if(g==='m'){Z.b='0';if(v==='raet')neu()}if(g==='b'&&wahl)wahl=null;zeig();const n=s.querySelector(`[data-g="${g}"][data-v="${v}"]`);if(n)n.focus({preventScroll:true})}});
+   s.querySelectorAll('button[data-w]').forEach(b=>b.onclick=()=>{wahl=b.dataset.w;zeig()});
+   const n=s.querySelector('[data-neu]');if(n)n.onclick=()=>{neu();zeig()};
+  };zeig()},
+
+});
+zeichne();
+</script>
+</body>
+</html>
